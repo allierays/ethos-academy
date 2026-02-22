@@ -39,7 +39,7 @@ export const metadata: Metadata = {
         url: "/og-image-with-text.jpeg",
         width: 1200,
         height: 630,
-        alt: "Ethos Academy - Character development for AI agents",
+        alt: "Ethos Academy - Does your AI agent have wisdom?",
       },
     ],
   },

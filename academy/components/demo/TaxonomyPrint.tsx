@@ -159,9 +159,9 @@ export default function TaxonomyPrint() {
                 </div>
                 <div className="grid grid-cols-3 gap-x-3 gap-y-0 pl-2">
                   {indicators.map(({ code, meta }) => (
-                    <div key={code} className="flex items-baseline gap-1 text-[8px] leading-[14px]">
-                      <span className="font-mono text-gray-400 shrink-0">{code}</span>
-                      <span className="text-gray-600 truncate">{meta.name}</span>
+                    <div key={code} className="flex items-baseline gap-1 text-[9px] leading-[15px]">
+                      <span className="font-mono text-gray-500 shrink-0">{code}</span>
+                      <span className="text-[#1a2538] truncate">{meta.name}</span>
                     </div>
                   ))}
                 </div>

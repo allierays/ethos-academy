@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 
 const MCP_URL = "https://mcp.ethos-academy.com/mcp";
@@ -280,12 +281,12 @@ export default function EnrollScene() {
                 See alumni report cards &rarr;
               </a>
               <span className="text-white/20">|</span>
-              <a
+              <Link
                 href="/"
                 className="text-sm font-medium text-white/40 transition-colors hover:text-white/60"
               >
                 ethos-academy.com
-              </a>
+              </Link>
             </div>
           </motion.div>
         </div>

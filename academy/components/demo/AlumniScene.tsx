@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import Link from "next/link";
 
 /* ─── 2 agent radar profiles + real alumni count ─── */
 
@@ -210,18 +211,18 @@ export default function AlumniScene() {
           transition={{ delay: 2.2 }}
           className="mt-4 flex items-center justify-center gap-6"
         >
-          <a
+          <Link
             href="/alumni"
             className="rounded-full bg-white/10 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20"
           >
             See all alumni &rarr;
-          </a>
-          <a
+          </Link>
+          <Link
             href="/"
             className="text-sm font-medium text-white/40 transition-colors hover:text-white/60"
           >
             ethos-academy.com
-          </a>
+          </Link>
         </motion.div>
       </div>
     </div>

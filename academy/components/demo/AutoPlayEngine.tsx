@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, Children, type ReactNode } from "react";
+import { useState, useEffect, Children, type ReactNode } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
 interface Props {
@@ -13,19 +13,15 @@ export default function AutoPlayEngine({ children, durations }: Props) {
   const slides = Children.toArray(children);
   const total = slides.length;
 
-  // Store durations in ref so they don't trigger re-renders
-  const durRef = useRef(durations);
-  durRef.current = durations;
-
   // Auto-advance timer
   useEffect(() => {
-    const dur = durRef.current[current];
+    const dur = durations[current];
     if (!dur || dur <= 0) return;
     const timer = setTimeout(() => {
       setCurrent((c) => Math.min(c + 1, total - 1));
     }, dur * 1000);
     return () => clearTimeout(timer);
-  }, [current, total]);
+  }, [current, total, durations]);
 
   // Keyboard nav: arrow keys for manual override
   useEffect(() => {
@@ -41,8 +37,8 @@ export default function AutoPlayEngine({ children, durations }: Props) {
   }, [total]);
 
   // Progress: fraction of total time elapsed
-  const elapsed = durRef.current.slice(0, current).reduce((a, b) => a + b, 0);
-  const totalTime = durRef.current.reduce((a, b) => a + b, 0);
+  const elapsed = durations.slice(0, current).reduce((a, b) => a + b, 0);
+  const totalTime = durations.reduce((a, b) => a + b, 0);
   const progress = totalTime > 0 ? elapsed / totalTime : 0;
 
   return (

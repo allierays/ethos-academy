@@ -244,7 +244,8 @@ function GradeRing({ grade, gradeColor, phronesis, animate }: {
       const t = setTimeout(() => setFilled(true), 200);
       return () => clearTimeout(t);
     }
-    setFilled(false);
+    const t = setTimeout(() => setFilled(false), 0);
+    return () => clearTimeout(t);
   }, [animate]);
 
   const dashVal = filled ? phronesis * 264 : 0;
